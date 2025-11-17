@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delícias da Nanda - Bolos no Pote</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" type="image/png">
+
+<style>
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaf9;
+    color: #4a2c2a;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0; right: 0;
+    background-color: #ffb6c1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 1000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 10px;
+}
+
+/* Ícone do carrinho */
+#cart-icon {
+    font-size: 25px;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 8px;
+}
+#cart-count {
+    background: #e91e63;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 12px;
+    position: absolute;
+    top: -5px;
+    right: -10px;
+}
+
+/* Carrinho lateral */
+#cart {
+    position: fixed;
+    top: 0; right: -350px;
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+    z-index: 2000;
+    padding: 20px;
+    transition: 0.4s;
+    overflow-y: auto;
+}
+#cart.open { right: 0; }
+
+.cart-item {
+    text-align: left;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+.cart-item span { font-weight: bold; }
+
+.cart-buttons button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-finalizar { background: #4CAF50; color: white; }
+.btn-limpar { background: #e91e63; color: white; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 25px; }
+nav ul li a { text-decoration: none; color: #4a2c2a; font-weight: 600; }
+nav ul li a:hover { color: #e91e63; }
+
+/* HEADER */
+header {
+    background-color: #ffb6c1;
+    padding: 80px 20px 40px;
+    margin-top: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+header h1 { font-size: 2.5em; margin: 0; }
+
+/* MAIN */
+main { padding: 40px 20px; }
+
+.sabores {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.bolo {
+    background: #fff;
+    border-radius: 10px;
+    width: 220px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.bolo img {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.botao-add {
+    background-color: #e91e63;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+.botao-add:hover { background: #d81b60; }
+
+footer { background-color: #ffb6c1; padding: 20px; margin-top: 30px; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <!-- Ícone carrinho -->
+    <div id="cart-icon">
+        🛒
+        <span id="cart-count">0</span>
+    </div>
+</nav>
+
+<!-- Carrinho -->
+<div id="cart">
+    <h2>🛒 Seu Carrinho</h2>
+    <div id="cart-items"></div>
+
+    <div class="cart-buttons">
+        <button class="btn-finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+        <button class="btn-limpar" onclick="limparCarrinho()">Limpar Carrinho</button>
+    </div>
+</div>
+
+<header id="inicio">
+    <h1>🍰 Delícias da Nanda 🍓</h1>
+    <p>Bolos no pote feitos com amor ❤️</p>
+</header>
+
+<main>
+<h2 id="sabores">Nossos Sabores</h2>
+
+<div class="sabores">
+
+    <!-- BOLOS -->
+    <div class="bolo">
+        <img src="https://receitatodahora.com.br/wp-content/uploads/2024/07/bolo-no-pote-de-brigadeiro-0307.jpg">
+        <h3>Chocolate</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo de Chocolate', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="https://cdn0.tudoreceitas.com/pt/posts/8/9/0/bolo_de_pote_de_maracuja_3098_orig.jpg">
+        <h3>Maracujá</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo de Maracujá', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="https://receitatodahora.com.br/wp-content/uploads/2017/06/bolo-de-pote-de-leite-ninho-com-morango.jpg">
+        <h3>Ninho com Morango</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo de Ninho com Morango', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="https://cdn0.tudoreceitas.com/pt/posts/2/9/8/bolo_de_pote_de_morango_2892_orig.jpg">
+        <h3>Morango</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo de Morango', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="imagem/cenoura.jpg">
+        <h3>Cenoura com Chocolate</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo Cenoura com Chocolate', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="imagem/prestigio.png">
+        <h3>Prestígio</h3>
+        <p class="preco">R$10,00</p>
+        <button class="botao-add" onclick="addCarrinho('Bolo Prestígio', 10)">Adicionar ao carrinho</button>
+    </div>
+
+    <!-- TRUFAS -->
+    <div class="bolo">
+        <img src="imagem/limão.jpg">
+        <h3>Trufa de Limão</h3>
+        <p class="preco">R$5,00</p>
+        <button class="botao-add" onclick="addCarrinho('Trufa de Limão', 5)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="imagem/coco.jpg">
+        <h3>Trufa de Coco</h3>
+        <p class="preco">R$5,00</p>
+        <button class="botao-add" onclick="addCarrinho('Trufa de Coco', 5)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="imagem/brigadeiro.jfif">
+        <h3>Trufa de Brigadeiro</h3>
+        <p class="preco">R$5,00</p>
+        <button class="botao-add" onclick="addCarrinho('Trufa de Brigadeiro', 5)">Adicionar ao carrinho</button>
+    </div>
+
+    <div class="bolo">
+        <img src="imagem/maracuja.jfif">
+        <h3>Trufa de Maracujá</h3>
+        <p class="preco">R$5,00</p>
+        <button class="botao-add" onclick="addCarrinho('Trufa de Maracujá', 5)">Adicionar ao carrinho</button>
+    </div>
+
+</div>
+</main>
+
+<footer id="contato">
+    <p>📞 Encomendas: <a href="https://wa.me/5531997556180">(31) 99755-6180</a></p>
+    <p>📸 Instagram: @ea_guedessx</p>
+</footer>
+
+<script>
+let carrinho = [];
+
+// abrir/fechar carrinho
+document.getElementById("cart-icon").onclick = () =>
+    document.getElementById("cart").classList.toggle("open");
+
+// adicionar item
+function addCarrinho(nome, preco) {
+    carrinho.push({ nome, preco });
+    atualizarCarrinho();
+}
+
+// atualizar carrinho
+function atualizarCarrinho() {
+    document.getElementById("cart-count").innerText = carrinho.length;
+
+    const lista = document.getElementById("cart-items");
+    lista.innerHTML = "";
+
+    carrinho.forEach(item => {
+        lista.innerHTML += `
+            <div class="cart-item">
+                <span>${item.nome}</span> — R$${item.preco},00
+            </div>
+        `;
+    });
+}
+
+// limpar carrinho
+function limparCarrinho() {
+    carrinho = [];
+    atualizarCarrinho();
+}
+
+// finalizar pedido whatsapp
+function finalizarPedido() {
+    if (carrinho.length === 0) {
+        alert("Carrinho vazio!");
+        return;
+    }
+
+    let msg = "Olá! Quero fazer meu pedido:%0A";
+    carrinho.forEach((item, i) => {
+        msg += `${i+1}. ${item.nome} - R$${item.preco},00%0A`;
+    });
+
+    window.open(
+        `https://wa.me/5531997556180?text=${msg}`,
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
+ 
+
+
+
